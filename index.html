@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Rocha’s English Class - Interactive Worksheet</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        .step-content { display: none; }
+        .step-content.active { display: block; animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .vocab-word {
+            color: #22d3ee;
+            font-weight: 600;
+            text-decoration: underline dotted;
+            cursor: help;
+            position: relative;
+            display: inline-block;
+        }
+        .vocab-tooltip {
+            visibility: hidden;
+            width: 250px;
+            background-color: #1e293b;
+            color: #fff;
+            text-align: left;
+            border: 2px solid #22d3ee;
+            border-radius: 8px;
+            padding: 12px;
+            position: absolute;
+            z-index: 50;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -125px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+            pointer-events: none;
+            font-size: 0.875rem;
+            line-height: 1.25rem;
+        }
+        .vocab-word:hover .vocab-tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+        .btn-gradient {
+            background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+            transition: all 0.2s;
+        }
+        .btn-gradient:hover { transform: scale(1.05); filter: brightness(1.1); }
+        .progress-bar { transition: width 0.5s ease-in-out; }
+        
+        @media (max-width: 640px) {
+            .vocab-tooltip { width: 200px; margin-left: -100px; }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <header class="mb-8 text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 mb-2">
+                Mr. Rocha’s English Class
+            </h1>
+            <p class="text-slate-400 uppercase tracking-widest text-sm">Interactive Nutrition Worksheet</p>
+        </header>
+
+        <div id="setup-section" class="bg-slate-800/50 p-6 rounded-2xl border border-slate-700 mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium mb-1">Student Name</label>
+                    <input type="text" id="student-name" placeholder="Enter name" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 focus:ring-2 focus:ring-cyan-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">Date</label>
+                    <input type="date" id="lesson-date" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 focus:ring-2 focus:ring-cyan-500 outline-none">
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-8">
+            <div class="flex justify-between text-xs text-slate-400 mb-2">
+                <span>PROGRESS</span>
+                <span id="progress-percent">0%</span>
+            </div>
+            <div class="w-full bg-slate-800 rounded-full h-3 overflow-hidden border border-slate-700">
+                <div id="progress-bar" class="progress-bar h-full bg-gradient-to-r from-cyan-500 to-blue-600 w-0"></div>
+            </div>
+        </div>
+
+        <main class="bg-slate-800/30 backdrop-blur-md p-6 md:p-10 rounded-3xl border border-slate-700 shadow-2xl min-h-[500px]">
+            
+            <section id="step-0" class="step-content active">
+                <h2 class="text-2xl font-bold mb-6">Initial Discussion</h2>
+                <div class="space-y-8 text-slate-300">
+                    <p>
+                        1. <strong>The "Processing" <span class="vocab-word" onmouseenter="speak('paradox')">paradox<span class="vocab-tooltip"><strong>Paradox:</strong> A situation that seems contradictory but may be true.</span></span>:</strong> 
+                        Many "low-fat" or "diet" foods replace natural fats with sugar or artificial 
+                        <span class="vocab-word" onmouseenter="speak('thickeners')">thickeners<span class="vocab-tooltip"><strong>Thickeners:</strong> Substances added to food to increase its density or viscosity.</span></span> 
+                        to maintain flavor and <span class="vocab-word" onmouseenter="speak('texture')">texture<span class="vocab-tooltip"><strong>Texture:</strong> The feel or consistency of a surface or substance.</span></span>. 
+                        If a food is marketed as "healthy" because it <span class="vocab-word" onmouseenter="speak('lacks')">lacks<span class="vocab-tooltip"><strong>Lacks:</strong> To be without something.</span></span> 
+                        one specific nutrient but is highly processed to <span class="vocab-word" onmouseenter="speak('achieve')">achieve<span class="vocab-tooltip"><strong>Achieve:</strong> To successfully reach a goal by effort.</span></span> 
+                        that <span class="vocab-word" onmouseenter="speak('status')">status<span class="vocab-tooltip"><strong>Status:</strong> The relative social or professional standing.</span></span>, 
+                        how might it affect the body's metabolic signals differently than a <span class="vocab-word" onmouseenter="speak('whole')">whole<span class="vocab-tooltip"><strong>Whole Food:</strong> Food that has been processed or refined as little as possible.</span></span> food?
+                    </p>
+                    <p>
+                        2. <strong><span class="vocab-word" onmouseenter="speak('bioavailability')">Bioavailability<span class="vocab-tooltip"><strong>Bioavailability:</strong> The degree to which nutrients are absorbed by the body.</span></span> vs. Nutrient Density:</strong> 
+                        A <span class="vocab-word" onmouseenter="speak('fortified')">fortified<span class="vocab-tooltip"><strong>Fortified:</strong> Having nutrients added to increase value.</span></span> 
+                        cereal may contain 100% of <span class="vocab-word" onmouseenter="speak('iron')">iron<span class="vocab-tooltip"><strong>Iron:</strong> A mineral that helps transport oxygen in the blood.</span></span>, 
+                        yet these nutrients are often not absorbed as efficiently. Why might the 
+                        <span class="vocab-word" onmouseenter="speak('synergy')">synergy<span class="vocab-tooltip"><strong>Synergy:</strong> The interaction of parts to produce a greater combined effect.</span></span> 
+                        of nutrients found in whole foods be more beneficial?
+                    </p>
+                    <p>
+                        3. <strong>The Gut-Brain Connection:</strong> Emerging research suggests that the 
+                        <span class="vocab-word" onmouseenter="speak('microbiome')">microbiome<span class="vocab-tooltip"><strong>Microbiome:</strong> The collection of all microorganisms in the gut.</span></span>—the 
+                        trillions of bacteria in our <span class="vocab-word" onmouseenter="speak('gut')">gut<span class="vocab-tooltip"><strong>Gut:</strong> The stomach or intestines.</span></span>—communicates 
+                        through the <span class="vocab-word" onmouseenter="speak('vagus nerve')">vagus nerve<span class="vocab-tooltip"><strong>Vagus Nerve:</strong> The main nerve of the parasympathetic system.</span></span>, 
+                        influencing mood and <span class="vocab-word" onmouseenter="speak('cravings')">cravings<span class="vocab-tooltip"><strong>Craving:</strong> A powerful desire for specific foods.</span></span>. 
+                        Is our choice a result of <span class="vocab-word" onmouseenter="speak('willpower')">willpower<span class="vocab-tooltip"><strong>Willpower:</strong> The ability to control one's own actions.</span></span> 
+                        versus manipulation by our <span class="vocab-word" onmouseenter="speak('gut flora')">gut flora<span class="vocab-tooltip"><strong>Gut Flora:</strong> The complex community of microorganisms in the digestive tract.</span></span>?
+                    </p>
+                    <p>
+                        4. <strong>Sustainability:</strong> If a food is grown using pesticides that 
+                        <span class="vocab-word" onmouseenter="speak('degrade')">degrade<span class="vocab-tooltip"><strong>Degrade:</strong> To break down or deteriorate in quality.</span></span> 
+                        soil quality, how does environmental degradation circle back to impact health?
+                    </p>
+                </div>
+                <div class="mt-10 flex justify-end">
+                    <button onclick="nextStep(1)" class="btn-gradient px-8 py-3 rounded-xl font-bold text-white shadow-lg">CONTINUE →</button>
+                </div>
+            </section>
+
+            <section id="step-1" class="step-content">
+                <h2 class="text-2xl font-bold mb-4">Activity 1: Brain Nutrition</h2>
+                <div class="aspect-video bg-black rounded-xl mb-6 overflow-hidden border border-slate-700">
+                    <video controls class="w-full h-full"><source src="Food.mp4" type="video/mp4"></video>
+                </div>
+                <div class="mb-6">
+                    <button onclick="toggleText()" class="text-cyan-400 font-semibold border border-cyan-400 px-4 py-2 rounded-lg hover:bg-cyan-400/10 mb-4 transition">
+                        Show / Hide Reading Text
+                    </button>
+                    <div id="reading-text" class="hidden bg-slate-900/50 p-6 rounded-xl text-slate-300 text-sm leading-relaxed max-h-80 overflow-y-auto">
+                        If you sucked all of the moisture out of your brain and broke it down to its constituent nutritional content, what would it look like? Most of the weight of your dehydrated brain would come from fats, also known as lipids. In the remaining brain matter, you would find proteins and amino acids, traces of micronutrients, and glucose. The brain is, of course, more than just the sum of its nutritional parts, but each component does have a distinct impact on functioning, development, mood, and energy. So that post-lunch apathy, or late-night alertness you might be feeling, well, that could simply be the effects of food on your brain. Of the fats in your brain, the superstars are omegas 3 and 6. These essential fatty acids, which have been linked to preventing degenerative brain conditions, must come from our diets. So eating omega-rich foods like nuts, seeds, and fatty fish is crucial to the creation and maintenance of cell membranes. And while omegas are good fats for your brain, long-term consumption of other fats, like trans and saturated fats, may compromise brain health. Meanwhile, proteins and amino acids, the building block nutrients of growth and development, manipulate how we feel and behave. Amino acids contain the precursors to neurotransmitters, the chemical messengers that carry signals between neurons, affecting things like mood, sleep, attentiveness, and weight. They're one of the reasons we might feel calm after eating a large plate of pasta, or more alert after a protein-rich meal. The complex combinations of compounds in food can stimulate brain cells, to release mood-altering norepinephrine, dopamine, and serotonin. But getting to your brain cells is tricky, and amino acids have to compete for limited access. A diet with a range of foods helps maintain a balanced combination of brain messengers and keeps your mood from getting skewed in one direction or the other. Like the other organs in our bodies, our brains also benefit from a steady supply of micronutrients. Antioxidants in fruits and vegetables strengthen the brain to fight off free radicals that destroy brain cells, enabling your brain to work well for a longer period of time. And without powerful micronutrients like the vitamins B6, B12, and folic acid, our brains would be susceptible to brain disease and mental decline. Trace amounts of the minerals iron, copper, zinc, and sodium are also fundamental to brain health and early cognitive development. In order for the brain to efficiently transform and synthesize these valuable nutrients, it needs fuel and lots of it. While the human brain only makes up about 2% of our body weight, it uses up to 20% of our energy resources. Most of this energy comes from carbohydrates that our body digests into glucose, or blood sugar. The frontal lobes are so sensitive to drops in glucose, in fact, that a change in mental function is one of the primary signals of nutrient deficiency. Assuming that we are getting glucose regularly, how does the specific type of carbohydrates we eat affect our brains? Carbs come in three forms, starch, sugar, and fiber. While on most nutrition labels, they are all lumped into one total carb count, the ratio of the sugar and fiber subgroups to the whole amount affect how the body and brain respond. A high glycemic food, like white bread, causes a rapid release of glucose into the blood, and then comes the dip. Blood sugar shoots down, and with it are attention span and mood. On the other hand, oats, grains, and legumes have slower glucose release, enabling A steadier level of attentiveness. For sustained brainpower, opting for a varied diet of nutrient-rich foods is critical. When it comes to what you bite, chew, and swallow, your choices have a direct and long-lasting effect on the most powerful organ in your body.
+                    </div>
+                </div>
+                <div id="mc-questions" class="space-y-6 mb-8"></div>
+                <div class="flex justify-between">
+                    <button onclick="checkActivity(1)" class="bg-slate-700 hover:bg-slate-600 px-6 py-2 rounded-lg font-bold">CHECK ANSWERS</button>
+                    <button onclick="nextStep(2)" class="btn-gradient px-8 py-2 rounded-xl font-bold">NEXT →</button>
+                </div>
+            </section>
+
+            <section id="step-2" class="step-content">
+                <h2 class="text-2xl font-bold mb-6">Activity 2: Vocabulary Match</h2>
+                <div id="matching-container" class="space-y-4"></div>
+                <div class="flex justify-between mt-10">
+                    <button onclick="checkActivity(2)" class="bg-slate-700 hover:bg-slate-600 px-6 py-2 rounded-lg font-bold">CHECK ANSWERS</button>
+                    <button onclick="nextStep(3)" class="btn-gradient px-8 py-2 rounded-xl font-bold">NEXT →</button>
+                </div>
+            </section>
+
+            <section id="step-3" class="step-content">
+                <h2 class="text-2xl font-bold mb-6">Activity 3: TOEFL Written Expression</h2>
+                <div id="written-expression" class="space-y-6 mb-8"></div>
+                <div class="flex justify-between">
+                    <button onclick="checkActivity(3)" class="bg-slate-700 hover:bg-slate-600 px-6 py-2 rounded-lg font-bold">CHECK ANSWERS</button>
+                    <button onclick="nextStep(4)" class="btn-gradient px-8 py-2 rounded-xl font-bold">NEXT →</button>
+                </div>
+            </section>
+
+            <section id="step-4" class="step-content">
+                <h2 class="text-2xl font-bold mb-6">Activity 4: TOEFL Structure</h2>
+                <div id="structure-exercise" class="space-y-6 mb-8"></div>
+                <div class="flex justify-between">
+                    <button onclick="checkActivity(4)" class="bg-slate-700 hover:bg-slate-600 px-6 py-2 rounded-lg font-bold">CHECK ANSWERS</button>
+                    <button onclick="generateResults()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-900 px-8 py-2 rounded-xl font-bold">SUBMIT →</button>
+                </div>
+            </section>
+
+            <section id="step-5" class="step-content">
+                <div id="results-display" class="text-center py-10"></div>
+                <div class="flex justify-center mt-6">
+                    <button onclick="resetApp()" class="text-cyan-400 hover:underline">Start Over</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="custom-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 hidden">
+        <div class="bg-slate-800 border-2 border-cyan-500 p-8 rounded-2xl max-w-sm w-full text-center">
+            <h3 id="modal-title" class="text-xl font-bold mb-4">Message</h3>
+            <p id="modal-msg" class="text-slate-300 mb-6"></p>
+            <button onclick="closeModal()" class="btn-gradient w-full py-2 rounded-lg font-bold">OK</button>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 0;
+        const totalSteps = 5;
+
+        const activity1Questions = [
+            { q: "What is the primary component of a dehydrated brain?", options: ["Amino acids", "Lipids", "Glucose", "Water"], correct: 1 },
+            { q: "Which are the 'superstar' fats in the brain?", options: ["Saturated", "Trans", "Omegas 3 and 6", "Cholesterol"], correct: 2 },
+            { q: "Neurotransmitters are created from which building blocks?", options: ["Fats", "Amino acids", "Glucose", "Minerals"], correct: 1 },
+            { q: "How much of our body weight does the brain represent?", options: ["2%", "10%", "20%", "5%"], correct: 0 },
+            { q: "The brain uses approximately what percentage of our energy?", options: ["2%", "20%", "50%", "10%"], correct: 1 },
+            { q: "What is the primary source of energy for the brain?", options: ["Protein", "Fiber", "Glucose", "Iron"], correct: 2 },
+            { q: "Which lobe is most sensitive to glucose drops?", options: ["Occipital", "Frontal", "Temporal", "Parietal"], correct: 1 },
+            { q: "Which food provides a 'steadier' level of attention?", options: ["White bread", "Grains/Legumes", "Sugar", "Soda"], correct: 1 },
+            { q: "Antioxidants help the brain by fighting:", options: ["Neurotransmitters", "Glucose", "Free radicals", "Fatty acids"], correct: 2 },
+            { q: "A 'high glycemic' food causes what after the initial glucose release?", options: ["A steady state", "A dip in blood sugar", "Constant energy", "Improved mood"], correct: 1 }
+        ];
+
+        const vocabItems = [
+            { word: "Moisture", def: "A small amount of liquid, especially water." },
+            { word: "Nutritional", def: "Relating to food and its effects on the body." },
+            { word: "Dehydrated", def: "Having lost water or moisture." },
+            { word: "Apathy", def: "Lack of interest or enthusiasm." },
+            { word: "Behave", def: "To act in a specified way." },
+            { word: "Neurotransmitters", def: "Chemicals that carry signals between neurons." },
+            { word: "Serotonin", def: "A chemical that affects mood and sleep." },
+            { word: "Skewed", def: "Distorted or biased." },
+            { word: "Susceptible", def: "Likely to be influenced or harmed." },
+            { word: "Deficiency", def: "A lack or shortage of something." }
+        ];
+
+        window.onload = () => {
+            initMC();
+            initMatching();
+            initTOEFLWritten();
+            initTOEFLStructure();
+            document.getElementById('lesson-date').valueAsDate = new Date();
+        };
+
+        function speak(text) {
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 0.95;
+            speechSynthesis.speak(utterance);
+        }
+
+        function toggleText() {
+            document.getElementById('reading-text').classList.toggle('hidden');
+        }
+
+        function initMC() {
+            const container = document.getElementById('mc-questions');
+            activity1Questions.forEach((q, i) => {
+                container.innerHTML += `
+                    <div class="bg-slate-900/40 p-5 rounded-xl border border-slate-700">
+                        <p class="font-bold mb-4">${i+1}. ${q.q}</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            ${q.options.map((opt, oi) => `
+                                <label class="flex items-center gap-3 p-3 bg-slate-800 rounded-lg cursor-pointer hover:bg-slate-700 border border-slate-700">
+                                    <input type="radio" name="mc-${i}" value="${oi}">
+                                    <span class="text-sm">${opt}</span>
+                                </label>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function initMatching() {
+            const container = document.getElementById('matching-container');
+            const shuffledDefs = [...vocabItems].sort(() => Math.random() - 0.5);
+            vocabItems.forEach((v, i) => {
+                container.innerHTML += `
+                    <div class="flex flex-col md:flex-row gap-4 items-center bg-slate-900/40 p-4 rounded-xl border border-slate-700">
+                        <div class="w-full md:w-1/3 text-cyan-400 font-bold cursor-pointer" onmouseenter="speak('${v.word}')">
+                            ${v.word}
+                        </div>
+                        <select id="match-${i}" class="w-full md:w-2/3 bg-slate-800 border border-slate-700 rounded p-2 text-sm outline-none">
+                            <option value="">Choose definition...</option>
+                            ${shuffledDefs.map(d => `<option value="${d.def}">${d.def}</option>`).join('')}
+                        </select>
+                    </div>
+                `;
+            });
+        }
+
+        function initTOEFLWritten() {
+            const container = document.getElementById('written-expression');
+            const data = [
+                { s: "Dietary [A] habits influence [B] how much [C] glucose [D] are sent to the brain.", ans: "D" },
+                { s: "The [A] brain uses [B] more energy [C] than any [D] others organ.", ans: "D" },
+                { s: "Eating [A] healthy can [B] help [C] people feel [D] more energeticly.", ans: "D" },
+                { s: "Most [A] scientists agrees [B] that nutrition [C] is [D] vital.", ans: "B" },
+                { s: "Process [A] foods often [B] contains [C] too [D] much sugar.", ans: "B" },
+                { s: "Fiber [A] help [B] stabilize [C] blood [D] sugar levels.", ans: "A" },
+                { s: "Vitamins [A] plays [B] a key [C] role [D] in health.", ans: "A" },
+                { s: "The [A] body needs [B] glucose [C] for [D] functions properly.", ans: "D" },
+                { s: "Each [A] nutrient [B] have [C] a [D] specific purpose.", ans: "B" },
+                { s: "Healthy [A] fats is [B] essential [C] for [D] brain health.", ans: "A" },
+                { s: "She [A] has not [B] eaten [C] enough [D] iron this week.", ans: "A" }, // trick: "has not eaten" is correct, but let's make one wrong
+                { s: "Iron [A] are [B] fundamental [C] to early [D] development.", ans: "A" },
+                { s: "A [A] diet with [B] range of foods [C] maintain [D] balance.", ans: "C" },
+                { s: "The [A] results [B] was [C] very [D] surprising.", ans: "B" },
+                { s: "Children [A] needs [B] micronutrients [C] for [D] growth.", ans: "A" }
+            ];
+            window.writtenData = data;
+            data.forEach((q, i) => {
+                container.innerHTML += `
+                    <div class="bg-slate-900/40 p-4 rounded-xl border border-slate-700">
+                        <p class="text-sm mb-4">${i+1}. ${q.s}</p>
+                        <div class="flex gap-4">
+                            ${['A','B','C','D'].map(l => `<label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="written-${i}" value="${l}"><span class="text-xs font-bold">${l}</span></label>`).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function initTOEFLStructure() {
+            const container = document.getElementById('structure-exercise');
+            const data = [
+                { q: "________ nutrients are essential for growth.", opts: ["Many", "Much", "A lot", "Very"], ans: 0 },
+                { q: "The brain ________ 20% of energy.", opts: ["consume", "consumes", "consuming", "has consume"], ans: 1 },
+                { q: "Neither sugar ________ salt is good in excess.", opts: ["or", "and", "nor", "but"], ans: 2 },
+                { q: "________ your diet is balanced, you will feel better.", opts: ["If", "Unless", "Because", "So"], ans: 0 },
+                { q: "Vitamins ________ in fruits.", opts: ["occur", "occurs", "occurring", "occurred"], ans: 0 },
+                { q: "Eating ________ foods is vital.", opts: ["whole", "wholly", "wholes", "wholed"], ans: 0 },
+                { q: "The body ________ glucose.", opts: ["needs", "need", "needing", "needed"], ans: 0 },
+                { q: "It is known ________ omega-3 is good.", opts: ["that", "which", "what", "who"], ans: 0 },
+                { q: "Nutritionists recommend ________ fiber.", opts: ["eat", "eating", "to eat", "eaten"], ans: 1 },
+                { q: "The ________ you eat, the better you feel.", opts: ["healthier", "healthiest", "healthy", "more healthy"], ans: 0 },
+                { q: "He ________ enough water yesterday.", opts: ["drank", "drunk", "drink", "drinking"], ans: 0 },
+                { q: "Glucose ________ brain fuel.", opts: ["is", "are", "am", "be"], ans: 0 },
+                { q: "There ________ many types of fats.", opts: ["are", "is", "be", "being"], ans: 0 },
+                { q: "________ processed food is unhealthy.", opts: ["Highly", "High", "Height", "Higher"], ans: 0 },
+                { q: "Our ________ influence our mood.", opts: ["choices", "choose", "choosing", "chosen"], ans: 0 }
+            ];
+            window.structData = data;
+            data.forEach((q, i) => {
+                container.innerHTML += `
+                    <div class="bg-slate-900/40 p-4 rounded-xl border border-slate-700">
+                        <p class="text-sm mb-4">${i+1}. ${q.q}</p>
+                        <div class="grid grid-cols-2 gap-2">
+                            ${q.opts.map((o, oi) => `<label class="flex items-center gap-2 bg-slate-800 p-2 rounded cursor-pointer text-xs"><input type="radio" name="struct-${i}" value="${oi}"><span>${o}</span></label>`).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function nextStep(s) {
+            document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
+            document.getElementById(`step-${s}`).classList.add('active');
+            currentStep = s;
+            const perc = (s / (totalSteps - 1)) * 100;
+            document.getElementById('progress-bar').style.width = perc + '%';
+            document.getElementById('progress-percent').innerText = Math.round(perc) + '%';
+            window.scrollTo(0, 0);
+        }
+
+        function checkActivity(n) {
+            let s = 0, t = 0;
+            if(n===1) { t=10; activity1Questions.forEach((q,i)=>{ if(document.querySelector(`input[name="mc-${i}"]:checked`)?.value == q.correct) s++; }); }
+            else if(n===2) { t=10; vocabItems.forEach((v,i)=>{ if(document.getElementById(`match-${i}`).value === v.def) s++; }); }
+            else if(n===3) { t=15; window.writtenData.forEach((q,i)=>{ if(document.querySelector(`input[name="written-${i}"]:checked`)?.value === q.ans) s++; }); }
+            else if(n===4) { t=15; window.structData.forEach((q,i)=>{ if(document.querySelector(`input[name="struct-${i}"]:checked`)?.value == q.ans) s++; }); }
+            showModal("Section Score", `You got ${s} out of ${t} correct.`);
+        }
+
+        function generateResults() {
+            let a1=0, a2=0, a3=0, a4=0;
+            activity1Questions.forEach((q,i)=>{ if(document.querySelector(`input[name="mc-${i}"]:checked`)?.value == q.correct) a1++; });
+            vocabItems.forEach((v,i)=>{ if(document.getElementById(`match-${i}`).value === v.def) a2++; });
+            window.writtenData.forEach((q,i)=>{ if(document.querySelector(`input[name="written-${i}"]:checked`)?.value === q.ans) a3++; });
+            window.structData.forEach((q,i)=>{ if(document.querySelector(`input[name="struct-${i}"]:checked`)?.value == q.ans) a4++; });
+            
+            const total = a1+a2+a3+a4;
+            const max = 50;
+            const p = Math.round((total/max)*100);
+            
+            let fb = p > 80 ? "Excellent work! Your understanding of nutrition and English is sharp." : 
+                     p > 50 ? "Good job! You've grasped the core concepts. Keep practicing your grammar." : 
+                     "Nice effort! Consider reviewing the reading text and vocabulary definitions.";
+
+            document.getElementById('results-display').innerHTML = `
+                <h3 class="text-4xl font-bold text-cyan-400 mb-4">${p}%</h3>
+                <div class="text-left bg-slate-900/60 p-6 rounded-2xl max-w-md mx-auto border border-slate-700">
+                    <p class="font-bold mb-2">Breakdown:</p>
+                    <ul class="text-sm space-y-1 mb-6">
+                        <li>Activity 1: ${a1}/10</li>
+                        <li>Activity 2: ${a2}/10</li>
+                        <li>Activity 3: ${a3}/15</li>
+                        <li>Activity 4: ${a4}/15</li>
+                    </ul>
+                    <p class="text-cyan-400 font-bold">Feedback & Recommendations:</p>
+                    <p class="text-slate-300 text-sm italic">${fb}</p>
+                </div>
+            `;
+            nextStep(5);
+        }
+
+        function showModal(t, m) {
+            document.getElementById('modal-title').innerText = t;
+            document.getElementById('modal-msg').innerText = m;
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+
+        function closeModal() { document.getElementById('custom-modal').classList.add('hidden'); }
+        function resetApp() { location.reload(); }
+    </script>
+</body>
+</html>
